@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>3D Phantom Views — Automotive &amp; Motorsport Photography</title>
-<link rel="icon" type="image/png" href="ChatGPT Image Jul 20, 2026, 06_38_16 PM.png">
+<link rel="icon" type="image/png" href="phantom-logo-mark-blue.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -16,8 +16,8 @@
     --chrome:#c7cbd1;
     --chrome-dim:#7d8087;
     --paper:#eeeeef;
-    --signal:#ff4e1f;
-    --caution:#f2c94c;
+    --signal:#087cff;
+    --caution:#087cff;
     --radius:2px;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
@@ -74,12 +74,9 @@
     width:34px; height:34px;
     border:1.5px solid var(--signal);
     border-radius:3px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'JetBrains Mono', monospace;
-    font-size:11px; font-weight:500;
-    color:var(--signal);
-    letter-spacing:0;
+    overflow:hidden;
   }
+  .plate-mark img{width:100%; height:100%; object-fit:cover;}
   .brand-name{
     font-family:'Oswald', sans-serif;
     font-size:18px; font-weight:600;
@@ -342,7 +339,7 @@
     text-transform:uppercase; cursor:pointer;
     transition:background .2s ease, transform .2s ease;
   }
-  .btn-send:hover{background:#ff6b41; transform:translateY(-1px);}
+  .btn-send:hover{background:#3b9cff; transform:translateY(-1px);}
   .form-note{font-size:12px; color:var(--chrome-dim); font-family:'JetBrains Mono', monospace;}
 
   /* ---------- FOOTER ---------- */
@@ -428,7 +425,7 @@
 <header>
   <nav class="wrap">
     <div class="brand">
-      <div class="plate-mark">3D</div>
+      <div class="plate-mark"><img src="phantom-logo-mark-blue.png" alt="Phantom logo"></div>
       <div class="brand-name">PHANTOM<span>·</span>VIEWS</div>
     </div>
     <button class="navtoggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
@@ -489,13 +486,13 @@
           <span class="tag-corner"></span>
         </div>
 
-        <div class="plate span-3 h-sq" data-full="dsc4063.jpg" data-model="Chevrolet Silverado EV ZR2" data-loc="GM Design Studio reveal">
-          <div class="frame"><img src="dsc4063.jpg" loading="lazy" alt="DSC4063 image"></div>
+        <div class="plate span-3 h-sq" data-full="dsc4052.jpg" data-model="Track Concept Livery" data-loc="Pirelli slick, studio floor">
+          <div class="frame"><img src="dsc4052.jpg" loading="lazy" alt="DSC4052 image"></div>
           <span class="tag-corner"></span>
         </div>
 
-        <div class="plate span-3 h-sq" data-full="dsc4052.jpg" data-model="Track Concept Livery" data-loc="Pirelli slick, studio floor">
-          <div class="frame"><img src="dsc4052.jpg" loading="lazy" alt="DSC4052 image"></div>
+        <div class="plate span-3 h-sq" data-full="_DSC7560.jpeg" data-model="Chevrolet Silverado EV ZR2" data-loc="GM Design Studio reveal">
+          <div class="frame"><img src="_DSC7560.jpeg" loading="lazy" alt="DSC7560 image"></div>
           <span class="tag-corner"></span>
         </div>
 
@@ -509,8 +506,8 @@
           <span class="tag-corner"></span>
         </div>
 
-        <div class="plate span-3 h-wide" data-full="DSC01485.jpg" data-model="Porsche 911 Targa Interior" data-loc="Cognac leather, houndstooth">
-          <div class="frame"><img src="DSC01485.jpg" loading="lazy"></div>
+        <div class="plate span-3 h-wide" data-full="_DSC7588.jpg" data-model="Porsche 911 Targa Interior" data-loc="Cognac leather, houndstooth">
+          <div class="frame"><img src="_DSC7588.jpg" loading="lazy"></div>
           <span class="tag-corner"></span>
         </div>
 
@@ -584,7 +581,7 @@
       <div class="contact-inner">
         <div>
           
-          <img src="ChatGPT Image Jul 20, 2026, 06_38_30 PM.png" alt="Got a build worth shooting?" style="max-width: 300px; height: auto; display: block; margin: 20px auto 0;">
+          <img src="phantom-logo-blue.png" alt="Got a build worth shooting?" style="max-width: 300px; height: auto; display: block; margin: 20px auto 0;">
         </div>
         <form id="contactForm" class="contact-form">
           <div class="field">
@@ -690,7 +687,7 @@
   const contactForm = document.getElementById('contactForm');
   const formMsg = document.getElementById('formMsg');
   if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+    contactForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const name = document.getElementById('name').value.trim();
@@ -702,17 +699,32 @@
         return;
       }
 
-      formMsg.textContent = 'Opening Gmail…';
-      contactForm.reset();
+      const submitButton = contactForm.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
+      formMsg.textContent = 'Sending…';
 
-      const gmailUrl = new URL('https://mail.google.com/mail/');
-      gmailUrl.searchParams.set('view', 'cm');
-      gmailUrl.searchParams.set('fs', '1');
-      gmailUrl.searchParams.set('to', 'phantom3dviews@gmail.com');
-      gmailUrl.searchParams.set('su', `New inquiry from ${name}`);
-      gmailUrl.searchParams.set('body', `Name: ${name}\nEmail: ${email}\n\n${details}`);
+      try {
+        const response = await fetch('/api/contact', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({name, email, details})
+        });
+        const result = await response.json().catch(() => ({
+          ok: false,
+          message: 'The server returned an unexpected response.'
+        }));
 
-      window.location.href = gmailUrl.toString();
+        if (!response.ok || !result.ok) {
+          throw new Error(result.message || 'The message could not be sent.');
+        }
+
+        contactForm.reset();
+        formMsg.textContent = result.message || 'Message sent successfully.';
+      } catch (error) {
+        formMsg.textContent = error.message || 'The message could not be sent. Please try again.';
+      } finally {
+        submitButton.disabled = false;
+      }
     });
   }
 </script>
