@@ -7,19 +7,21 @@ import smtplib
 from email.message import EmailMessage
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory
+from phantom_admin import admin
 
 app = Flask(__name__, static_folder=None)
-app.config["MAX_CONTENT_LENGTH"] = 24 * 1024
 ROOT = Path(__file__).resolve().parent
+app.config["MAX_CONTENT_LENGTH"] = 24 * 1024
+app.register_blueprint(admin)
 
 
 @app.after_request
 def security_headers(response):
-    response.headers["X-Content-Type-Options"] = "nosniff"
-    response.headers["X-Frame-Options"] = "DENY"
-    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     if request.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
     return response
@@ -61,14 +63,11 @@ def contact():
     smtp_password = os.environ.get("SMTP_PASSWORD")
     smtp_use_tls = os.environ.get("SMTP_USE_TLS", "true").lower() == "true"
 
-    if not smtp_user or not smtp_password:
+    if not smtp_user or not smtp_password or not smtp_use_tls:
         return jsonify({
             "ok": False,
             "message": "Email delivery is not configured on the server."
         }), 503
-
-    if not smtp_use_tls:
-        return jsonify({"ok": False, "message": "Secure email delivery is not configured."}), 503
 
     msg = EmailMessage()
     msg["Subject"] = subject
@@ -91,11 +90,10 @@ def contact():
 
 @app.route("/<path:path>")
 def serve_static(path: str):
-    # Serve only public root-level image assets; never source or configuration.
-    if "/" in path or "\\" in path or path.startswith(".") or Path(path).suffix.lower() not in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".ico", ".avif"}:
-        abort(404)
+    if Path(path).name != path or Path(path).suffix.lower() not in {".jpg",".jpeg",".png",".webp"}:
+        return "", 404
     return send_from_directory(ROOT, path)
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=False)

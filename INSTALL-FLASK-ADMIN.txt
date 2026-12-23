@@ -1,0 +1,52 @@
+PHANTOM 3D VIEWS — FLASK / PASSENGER DEPLOYMENT
+
+This replaces the earlier PHP deployment. It was built from the actual live app.py.
+The four application files belong in the existing phantomapp application root
+(the same directory as the current app.py and index.html). Do NOT upload the entire
+repo or overwrite index.html, gallery photos, requirements.txt, passenger_wsgi.py,
+or cPanel/.htaccess configuration.
+
+1. Keep an offline backup of the existing app.py (download it before replacing).
+2. Extract this ZIP on your device. Upload phantom_admin.py, phantom_admin.css and
+   configure_admin.py to phantomapp first. No existing files need to be overwritten
+   for these three uploads.
+3. In the existing cPanel Setup Python App interface, check the application uses
+   Python 3.9+ and Flask 2.0+. Open cPanel Terminal. If necessary, activate the exact
+   virtual environment command displayed in Setup Python App, then run:
+       cd ~/phantomapp
+       python3 configure_admin.py
+   Choose your own administrator username and a unique password of at least 14
+   characters. Password input is hidden. Do not send your password to anyone.
+   The script stores only a salted PBKDF2 password hash and username in the private
+   ~/.phantom-admin-data/config.json outside the website application and public_html.
+   If Terminal is unavailable, stop and ask for help; never create a public setup page.
+4. Upload app.py LAST into phantomapp and choose overwrite. This is the patched
+   version of the live file. Restart only the existing phantomapp from cPanel Setup
+   Python App. Never create another Python application or change the application URL.
+5. Visit https://phantom3dviews.com/ and confirm existing homepage and gallery render.
+   Visit https://phantom3dviews.com/admin/ in an incognito window: it should redirect
+   to /admin/login and should not display any private projects without login.
+6. Sign in privately. Add a fictional project with a shoot date, status Booked and
+   sample quote/payment amounts. Confirm the metrics update, then archive the test.
+   Sign out and verify the dashboard is inaccessible without login.
+7. If the site fails after restarting, restore the previously downloaded app.py and
+   restart the same app. Do not remove or expose the private data folder.
+8. If the dashboard reports 403 after deployment while using HTTPS, do not disable
+   the HTTPS requirement or trust arbitrary forwarding headers. Verify Passenger's
+   secure request configuration with the host. If it reports 503, verify setup script
+   succeeded and private directory/file permissions remain 0700/0600.
+
+The site continues to use its existing SMTP environment variables. This patch
+requires SMTP TLS; no credentials are included. Contact form email was tested
+with a simulated SMTP service, not an actual live message. No Stripe payment
+processing, automated inquiry syncing or contact form anti-spam rate limiting
+has been enabled. Login throttling allows eight failed attempts per 15 minutes
+across the admin login; it is stored on the server.
+Keep backups of the private .phantom-admin-data directory outside all public
+document roots, including addon domain roots. Do not commit SQLite files or
+credential configuration to GitHub. The dashboard does not automatically record
+contact form inquiries or Stripe payments yet.
+
+Security reminder: any real credentials formerly committed in .env must be
+rotated with their issuer. Removing .env in the latest commit does not erase
+historical Git commits. Do not commit the new credential configuration.
