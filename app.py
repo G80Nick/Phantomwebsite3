@@ -12,6 +12,16 @@ from phantom_admin import admin
 
 app = Flask(__name__, static_folder=None)
 ROOT = Path(__file__).resolve().parent
+PUBLIC_SITE_FILES = {
+    "index.html",
+    "about.html",
+    "automotive.html",
+    "book.html",
+    "gallery.html",
+    "real-estate.html",
+    "phantom.css",
+    "phantom.js",
+}
 app.config["MAX_CONTENT_LENGTH"] = 24 * 1024
 app.register_blueprint(admin)
 
@@ -90,9 +100,11 @@ def contact():
 
 @app.route("/<path:path>")
 def serve_static(path: str):
-    if Path(path).name != path or Path(path).suffix.lower() not in {".jpg",".jpeg",".png",".webp"}:
-        return "", 404
-    return send_from_directory(ROOT, path)
+    if path in PUBLIC_SITE_FILES:
+        return send_from_directory(ROOT, path)
+    if Path(path).name == path and Path(path).suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}:
+        return send_from_directory(ROOT, path)
+    return "", 404
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photography Gallery | Phantom 3D Views</title>
+<meta name="description" content="Photography Gallery in Metro Detroit, Michigan. Explore Phantom 3D Views and request a shoot with Nicholas Manwaring.">
+<link rel="icon" href="phantom-logo-mark-blue.png">
+<link rel="stylesheet" href="phantom.css">
+
+</head>
+<body data-page="gallery">
+<header><a class=brand href="index.html"><img src="phantom-logo-mark-blue.png"><span>PHANTOM<small>3D VIEWS</small></span></a><nav id=nav><a class="" href="index.html">Home</a><a class="on" href="gallery.html">Gallery</a><a class="" href="automotive.html">Automotive</a><a class="" href="real-estate.html">Real Estate</a><a class="" href="about.html">About</a></nav><a class=btn href="book.html">Book a shoot <span class="arrow arrow--up-right" aria-hidden="true"></span></a><button class=menu aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav" onclick="this.setAttribute('aria-expanded',String(nav.classList.toggle('open')))">☰</button></header>
+<main id=app><section><span class=tag>// Portfolio</span><h1>Gallery<b>.</b></h1><div class=actions><a class="btn " href="gallery.html">All work <span class="arrow arrow--up-right" aria-hidden="true"></span></a><a class="btn outline" href="gallery.html?type=auto">Automotive <span class="arrow arrow--up-right" aria-hidden="true"></span></a><a class="btn outline" href="gallery.html?type=real">Real Estate <span class="arrow arrow--up-right" aria-hidden="true"></span></a></div><div class=grid><button onclick="show(0)"><img loading=lazy src="dsc4575.jpg" alt="Porsche in sunlight"></button><button onclick="show(1)"><img loading=lazy src="dsc02800.jpg" alt="Kitchen and dining"></button><button onclick="show(2)"><img loading=lazy src="hero-image-web.jpg" alt="Bugatti at a meet"></button><button onclick="show(3)"><img loading=lazy src="_DSC7560.jpeg" alt="Hillside home"></button><button onclick="show(4)"><img loading=lazy src="dsc4060.jpg" alt="Black supercar"></button><button onclick="show(5)"><img loading=lazy src="dsc4452.jpg" alt="Hallway"></button><button onclick="show(6)"><img loading=lazy src="dsc4576.jpg" alt="Orange Porsche"></button><button onclick="show(7)"><img loading=lazy src="dsc4035.jpg" alt="Race car"></button><button onclick="show(8)"><img loading=lazy src="_DSC7588.jpg" alt="Stone terrace"></button><button onclick="show(9)"><img loading=lazy src="dsc4524.jpg" alt="Bugatti rear detail"></button><button onclick="show(10)"><img loading=lazy src="DSC01499.jpg" alt="Porsche in garage"></button><button onclick="show(11)"><img loading=lazy src="dsc4052.jpg" alt="Showroom display"></button><button onclick="show(12)"><img loading=lazy src="dsc4455.jpg" alt="Bugatti front view"></button><button onclick="show(13)"><img loading=lazy src="dsc4573.jpg" alt="Porsche outside garage"></button></div><div class=actions><a class="btn " href="book.html">Book a shoot <span class="arrow arrow--up-right" aria-hidden="true"></span></a></div></section></main><footer>© Phantom 3D Views · Metro Detroit, MI <a href="about.html">About Nicholas <span class="arrow arrow--up-right" aria-hidden="true"></span></a><a href="mailto:phantom3dviews@gmail.com">Email Phantom 3D Views</a></footer>
+<dialog id=viewer aria-label="Portfolio photo"><div class=row><button class=circle aria-label="Previous photo" onclick="move(-1)"><span class="arrow arrow--left" aria-hidden="true"></span></button><span id=count></span><button class=circle aria-label="Next photo" onclick="move(1)"><span class="arrow arrow--right" aria-hidden="true"></span></button><button class=circle aria-label="Close" onclick="viewer.close()">×</button></div><img id=large alt="Portfolio photograph"></dialog>
+
+<script src="phantom.js"></script>
+</body>
+</html>
