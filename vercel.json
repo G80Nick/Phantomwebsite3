@@ -1,11 +1,14 @@
 {
   "version": 2,
   "builds": [
-    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "*.{html,jpg,jpeg,png}", "use": "@vercel/static" },
+    { "src": "phantom.css", "use": "@vercel/static" },
+    { "src": "phantom.js", "use": "@vercel/static" },
     { "src": "api/**/*.py", "use": "@vercel/python" }
   ],
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/contact.py" },
+    { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
 }
